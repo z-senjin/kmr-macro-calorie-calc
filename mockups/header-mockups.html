@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Training · Header mockups</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Staatliches&family=Archivo+Black&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #ece6ea; font-family: 'Manrope', system-ui, sans-serif; color: #2b1630; }
+  .intro { max-width: 1200px; margin: 0 auto; padding: 28px 20px 8px; }
+  .intro h1 { margin: 0; font-size: 1.4rem; }
+  .intro p { margin: 4px 0 0; color: #6f5a74; }
+  .board { display: flex; flex-wrap: wrap; justify-content: center; gap: 32px; padding: 24px 20px 48px; }
+  .option { width: 375px; }
+  .option-label { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; }
+  .option-label b { font-size: 1.1rem; }
+  .option-label span { color: #6f5a74; font-size: .9rem; }
+  .phone { height: 720px; overflow: hidden; border-radius: 32px; border: 8px solid #1d1420; background: #fff; box-shadow: 0 30px 60px -30px rgba(40, 10, 40, .5); position: relative; }
+
+  /* Shared form preview (sits below each header) */
+  .form-card { margin: 0 16px; padding: 18px 18px 8px; background: #fff; border-radius: 18px; box-shadow: 0 1px 2px rgba(60,20,60,.05), 0 12px 32px -12px rgba(120,40,110,.18); }
+  .sec-title { display: flex; align-items: center; gap: 10px; margin: 0 0 12px; font-weight: 800; }
+  .step { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #f8e4f4; color: #8f2687; font-size: .85rem; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 14px; background: #f4eaf2; margin-bottom: 14px; }
+  .seg div { padding: 10px; text-align: center; font-weight: 700; color: #6f5a74; border-radius: 10px; }
+  .seg .on { background: #fff; color: #8f2687; box-shadow: 0 2px 8px rgba(120,40,110,.15); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .fld small { display: block; font-size: .8rem; font-weight: 700; color: #6f5a74; margin-bottom: 5px; }
+  .fld div { display: flex; justify-content: space-between; padding: 12px 14px; border: 1.5px solid #ecdbe8; border-radius: 12px; color: #cdbccb; font-weight: 700; }
+  .fld div i { font-style: normal; color: #6f5a74; font-weight: 600; font-size: .9rem; }
+
+  /* ============ A: Clean & Professional ============ */
+  .a { background: #fbf3f8; }
+  .a-nav { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: #fff; border-bottom: 1px solid #efe1ec; }
+  .a-logo { display: flex; align-items: center; gap: 10px; }
+  .a-mark { width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; background: #2b1630; color: #fff; font-family: 'Staatliches'; font-size: 1.25rem; position: relative; }
+  .a-mark::after { content: ''; position: absolute; right: -3px; bottom: -3px; width: 12px; height: 12px; border-radius: 50%; background: #d14fc4; border: 2px solid #fff; }
+  .a-name { font-weight: 800; font-size: 1.05rem; letter-spacing: -.01em; }
+  .a-name span { display: block; font-weight: 600; font-size: .72rem; color: #8c7690; letter-spacing: .04em; }
+  .a-pill { font-size: .72rem; font-weight: 800; color: #8f2687; background: #f8e4f4; padding: 6px 10px; border-radius: 999px; }
+  .a-hero { padding: 30px 22px 22px; }
+  .a-kicker { font-size: .78rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #b23aa8; }
+  .a-hero h2 { margin: 8px 0 0; font-size: 2.05rem; line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
+  .a-hero h2 em { font-style: normal; color: #b23aa8; }
+  .a-hero p { margin: 10px 0 0; color: #6f5a74; font-size: .95rem; }
+  .a-points { display: flex; gap: 14px; margin-top: 14px; font-size: .8rem; font-weight: 700; color: #4b3550; }
+  .a-points span::before { content: '✓'; color: #b23aa8; margin-right: 5px; }
+
+  /* ============ B: Bold Athletic ============ */
+  .b { background: #f6f1f4; }
+  .b-hero { position: relative; overflow: hidden; background: #111; color: #fff; padding: 22px 20px 70px; }
+  .b-hero::before { content: ''; position: absolute; left: -40px; right: -40px; bottom: 34px; height: 46px; background: #e35bd3; transform: skewY(-6deg); }
+  .b-hero::after { content: ''; position: absolute; left: -40px; right: -40px; bottom: -20px; height: 60px; background: #f6f1f4; transform: skewY(-6deg); }
+  .b-top { display: flex; justify-content: space-between; align-items: center; font-size: .7rem; font-weight: 800; letter-spacing: .2em; color: #e35bd3; }
+  .b-top span:last-child { color: #a5a5a5; }
+  .b-word { margin: 16px 0 0; font-family: 'Archivo Black', sans-serif; font-size: 3.45rem; line-height: .85; letter-spacing: -.02em; text-transform: uppercase; }
+  .b-word span { display: block; -webkit-text-stroke: 2px #fff; color: transparent; }
+  .b-sub { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; padding: 8px 12px; background: #fff; color: #111; font-weight: 800; font-size: .9rem; text-transform: uppercase; letter-spacing: .06em; }
+  .b-sub::before { content: ''; width: 8px; height: 8px; background: #e35bd3; }
+  .b .form-card { margin-top: -6px; position: relative; }
+
+  /* ============ C: Elegant Studio ============ */
+  .c { background: #fdf7f5; }
+  .c-hero { text-align: center; padding: 28px 24px 26px; background: linear-gradient(180deg, #f9e3ee 0%, #fdf7f5 100%); }
+  .c-emblem { width: 86px; height: 86px; margin: 0 auto; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 1.5px solid #e7bcd6; box-shadow: 0 0 0 6px rgba(255,255,255,.7), 0 10px 24px -12px rgba(40,20,40,.25); }
+  .c-emblem span { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700; color: #7a2a6e; letter-spacing: -.02em; }
+  .c-name { margin: 14px 0 0; font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: #3a1a36; }
+  .c-tag { margin: 2px 0 0; font-size: .72rem; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: #a8749a; }
+  .c-rule { display: flex; align-items: center; gap: 10px; margin: 18px auto 14px; width: 70%; color: #d79cc6; font-size: .8rem; }
+  .c-rule::before, .c-rule::after { content: ''; flex: 1; height: 1px; background: #e9c6dc; }
+  .c-title { margin: 0; font-family: 'Playfair Display', serif; font-style: italic; font-size: 1.5rem; font-weight: 600; color: #7a2a6e; }
+  .c-sub { margin: 6px 0 0; color: #7d6678; font-size: .9rem; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>KM Training — header mockups</h1>
+    <p>Three directions for the top of the calculator. The form below each header stays the same.</p>
+  </div>
+
+  <div class="board">
+
+    <!-- A -->
+    <section class="option">
+      <p class="option-label"><b>A · Clean &amp; Professional</b><span>Website-style nav bar</span></p>
+      <div class="phone a">
+        <nav class="a-nav">
+          <div class="a-logo">
+            <div class="a-mark">KM</div>
+            <div class="a-name">KM Training<span>Fitness &amp; Nutrition Coaching</span></div>
+          </div>
+          <span class="a-pill">Calorie Calculator</span>
+        </nav>
+        <header class="a-hero">
+          <h2>Know exactly what to eat to <em>reach your goal.</em></h2>
+          <p>The KM Training calorie &amp; macro calculator: answer three quick questions and get your daily numbers.</p>
+          <div class="a-points"><span>Takes 1 minute</span><span>Fully customizable</span></div>
+        </header>
+        <div class="form-card">
+          <p class="sec-title"><span class="step">1</span>About you</p>
+          <div class="seg"><div class="on">Female</div><div>Male</div></div>
+          <div class="grid">
+            <div class="fld"><small>Weight</small><div>150 <i>lbs</i></div></div>
+            <div class="fld"><small>Age</small><div>30 <i>yrs</i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- B -->
+    <section class="option">
+      <p class="option-label"><b>B · Bold Athletic</b><span>Big gym-poster energy</span></p>
+      <div class="phone b">
+        <header class="b-hero">
+          <div class="b-top"><span>KM TRAINING</span><span>FITNESS · NUTRITION</span></div>
+          <div class="b-word">KM<span>Training</span></div>
+          <div class="b-sub">Calorie &amp; Macro Calculator</div>
+        </header>
+        <div class="form-card">
+          <p class="sec-title"><span class="step">1</span>About you</p>
+          <div class="seg"><div class="on">Female</div><div>Male</div></div>
+          <div class="grid">
+            <div class="fld"><small>Weight</small><div>150 <i>lbs</i></div></div>
+            <div class="fld"><small>Age</small><div>30 <i>yrs</i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C -->
+    <section class="option">
+      <p class="option-label"><b>C · Elegant Studio</b><span>Boutique, soft &amp; premium</span></p>
+      <div class="phone c">
+        <header class="c-hero">
+          <div class="c-emblem"><span>KM</span></div>
+          <p class="c-name">KM Training</p>
+          <p class="c-tag">Fitness · Nutrition · Coaching</p>
+          <div class="c-rule">✦</div>
+          <p class="c-title">Calorie &amp; Macro Calculator</p>
+          <p class="c-sub">Your daily calories and macros, made simple.</p>
+        </header>
+        <div class="form-card">
+          <p class="sec-title"><span class="step">1</span>About you</p>
+          <div class="seg"><div class="on">Female</div><div>Male</div></div>
+          <div class="grid">
+            <div class="fld"><small>Weight</small><div>150 <i>lbs</i></div></div>
+            <div class="fld"><small>Age</small><div>30 <i>yrs</i></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>

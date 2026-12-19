@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "mockups/header-mockups.html"
+        ],
+        "createdAt": "2026-12-19T21:14:20.535Z",
+        "reason": "Claude triage: pink/orchid/plum palette is KM Training's existing brand (assets/img/kfit.png logo, original app's pink theme)"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "mockups/header-mockups.html"
+        ],
+        "createdAt": "2026-12-19T21:14:20.717Z",
+        "reason": "Claude triage: outer container is a phone-frame presentation device in a mockup board, not a UI card"
+      }
+    ]
+  }
+}

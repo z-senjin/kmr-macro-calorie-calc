@@ -1,8 +1,8 @@
 {
-  "name": "macroCalcApp",
-  "short_name": "macroCalcApp",
-  "theme_color": "#1976d2",
-  "background_color": "#fafafa",
+  "name": "KM Training Calorie Calculator",
+  "short_name": "KM Training",
+  "theme_color": "#e0558f",
+  "background_color": "#fff8f8",
   "display": "standalone",
   "scope": "./",
   "start_url": "./",
