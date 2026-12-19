@@ -13,7 +13,7 @@
 
     <!-- 1. About you -->
     <section class="section">
-      <h2 class="section-title"><span class="step">1</span>About you</h2>
+      <h2 class="section-title">About you</h2>
 
       <div class="segmented" role="radiogroup" aria-label="Sex">
         @for (s of sexes; track s.value) {
@@ -73,7 +73,7 @@
 
     <!-- 2. Activity -->
     <section class="section">
-      <h2 class="section-title"><span class="step">2</span>How active are you?</h2>
+      <h2 class="section-title">How active are you?</h2>
       <div class="choice-group stack" role="radiogroup" aria-label="Activity level"
         [class.invalid]="showError('activity')">
         @for (a of activities; track a.value) {
@@ -94,7 +94,7 @@
 
     <!-- 3. Goal -->
     <section class="section">
-      <h2 class="section-title"><span class="step">3</span>What's your goal?</h2>
+      <h2 class="section-title">What's your goal?</h2>
       <div class="choice-group row" role="radiogroup" aria-label="Goal"
         [class.invalid]="showError('goal')">
         @for (g of goals; track g.value) {

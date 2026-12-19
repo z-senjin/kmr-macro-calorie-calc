@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Training · Daily target options</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff8f8; font-family: 'Manrope', system-ui, sans-serif; color: #3d2430; }
+  .intro { max-width: 1200px; margin: 0 auto; padding: 24px 20px 4px; }
+  .intro h1 { margin: 0; font-size: 1.3rem; }
+  .intro p { margin: 4px 0 0; color: #7a5f6a; }
+  .board { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 20px; }
+  .opt { width: 340px; }
+  .opt h2 { margin: 0; font-size: 1.05rem; }
+  .opt .sub { margin: 2px 0 10px; color: #7a5f6a; font-size: .85rem; }
+  .card { border-radius: 20px; overflow: hidden; background: #fff;
+          box-shadow: 0 1px 2px rgba(90,30,55,.04), 0 14px 36px -16px rgba(90,30,55,.22); }
+
+  .target { padding: 24px 18px 18px; text-align: center; background: #d4477f; color: #fff; }
+  .eyebrow { margin: 0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+  .num { margin: 6px 0 0; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 3.6rem; line-height: 1; }
+  .num span { font-family: 'Manrope'; font-weight: 600; font-size: .32em; opacity: .8; margin-left: 6px; }
+  .tsub { margin: 4px 0 16px; opacity: .92; font-size: .92rem; }
+  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .compare > div { padding: 11px 10px; border-radius: 12px; }
+  .lbl { display: block; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+  .val { display: block; font-size: 1.3rem; font-weight: 800; }
+
+  /* Current */
+  .o0 .compare > div { background: rgba(255,255,255,.16); }
+  .o0 .lbl { opacity: .9; }
+
+  /* A: White cards */
+  .oA .compare > div { background: #fff; color: #3d2430; box-shadow: 0 4px 12px -6px rgba(90,20,50,.35); }
+  .oA .lbl { color: #9a6a80; }
+  .oA .def .val { color: #c93a76; }
+
+  /* B: Deep rose cards */
+  .oB .compare > div { background: #9e2b5b; }
+  .oB .lbl { color: #ffd0e2; }
+
+  /* C: Split — maintenance white, deficit deep rose */
+  .oC .compare > div.main { background: #fff; color: #3d2430; }
+  .oC .compare > div.main .lbl { color: #9a6a80; }
+  .oC .compare > div.def { background: #9e2b5b; }
+  .oC .compare > div.def .lbl { color: #ffd0e2; }
+
+  /* D: Light panel */
+  .oD .target { background: #ffe4ee; color: #3d2430; }
+  .oD .eyebrow { color: #c93a76; opacity: 1; }
+  .oD .num { color: #c93a76; }
+  .oD .num span { color: #7a5f6a; }
+  .oD .tsub { color: #7a5f6a; }
+  .oD .compare > div { background: #fff; box-shadow: inset 0 0 0 1.5px #f6bcd2; }
+  .oD .lbl { color: #9a6a80; }
+  .oD .def .val { color: #c93a76; }
+
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Daily target options</h1>
+    <p>Same pink panel, with different ways to make Maintenance and Deficit stand out.</p>
+  </div>
+  <div class="board" id="board"></div>
+<script>
+  const opts = [
+    ['o0', 'Current', 'See-through boxes — blends in'],
+    ['oA', 'A · White cards', 'Crisp white boxes, pink deficit number'],
+    ['oB', 'B · Deep rose cards', 'Darker pink boxes, white text'],
+    ['oC', 'C · Mixed', 'White maintenance, deep rose deficit'],
+    ['oD', 'D · Light panel', 'Soft blush panel, pink number, white boxes']
+  ];
+  const board = document.getElementById('board');
+  for (const [cls, name, sub] of opts) {
+    board.insertAdjacentHTML('beforeend', `
+      <section class="opt ${cls}">
+        <h2>${name}</h2><p class="sub">${sub}</p>
+        <div class="card"><div class="target">
+          <p class="eyebrow">Your daily target</p>
+          <p class="num">1,946<span>cal</span></p>
+          <p class="tsub">for a moderate deficit</p>
+          <div class="compare">
+            <div class="main"><span class="lbl">Maintenance</span><span class="val">2,289</span></div>
+            <div class="def"><span class="lbl">Deficit</span><span class="val">−343</span></div>
+          </div>
+        </div></div>
+      </section>`);
+  }
+</script>
+</body>
+</html>

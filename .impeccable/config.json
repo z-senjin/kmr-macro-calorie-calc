@@ -20,6 +20,24 @@
         ],
         "createdAt": "2026-12-19T21:14:20.717Z",
         "reason": "Claude triage: outer container is a phone-frame presentation device in a mockup board, not a UI card"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/macro-colors.html"
+        ],
+        "createdAt": "2026-12-19T22:33:45.461Z",
+        "reason": "Claude triage: #fff8f8 is the app's existing blush page background from the pink design C the user picked; mockup mirrors it"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "mockups/target-colors.html"
+        ],
+        "createdAt": "2026-12-19T22:40:24.755Z",
+        "reason": "Claude triage: #fff8f8 is the app's existing blush page background from the pink design C the user picked; mockup mirrors it"
       }
     ]
   }

@@ -11,9 +11,9 @@
   --brand-tint: #fde7f0;
   --rose: #f6bcd2;
   --danger: #c2334d;
-  --protein: #e0558f;
-  --carbs: #e0904a;
-  --fat: #3f9a92;
+  --protein: #4f8ef7;
+  --carbs: #ffa94d;
+  --fat: #2ec4b6;
   --radius: 20px;
   --shadow: 0 1px 2px rgba(90, 30, 55, .04), 0 14px 36px -16px rgba(90, 30, 55, .22);
   --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
@@ -113,25 +113,13 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
   box-shadow: var(--shadow);
   padding: 8px 20px 20px;
 }
-.section { padding: 18px 0 20px; border-bottom: 1px solid var(--line); }
+.section { padding: 26px 0 28px; border-bottom: 1px solid var(--brand-strong); }
 .section:last-of-type { border-bottom: 0; }
 .section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 0 0 14px;
-  font-size: 1.05rem;
+  margin: 0 0 16px;
+  font-size: 1.35rem;
   font-weight: 800;
-}
-.step {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  background: var(--brand-tint);
-  color: var(--brand-strong);
-  font-size: .85rem;
+  line-height: 1.25;
 }
 .muted { color: var(--ink-soft); font-weight: 500; }
 .hint { margin: 10px 0 0; color: var(--ink-soft); font-size: .85rem; }
@@ -335,7 +323,7 @@ input[type=number] { -moz-appearance: textfield; }
 .btn-primary:active { transform: scale(.985); }
 
 /* ---------- Results ---------- */
-.results { margin-top: 20px; padding: 0; overflow: hidden; animation: rise .35s ease; scroll-margin-top: 16px; }
+.results { margin-top: 28px; padding: 0; overflow: hidden; animation: rise .35s ease; scroll-margin-top: 16px; }
 .target {
   padding: 26px 20px 20px;
   text-align: center;
@@ -353,17 +341,17 @@ input[type=number] { -moz-appearance: textfield; }
 .target-number span { font-family: var(--body); font-weight: 600; font-size: .32em; opacity: .75; margin-left: 6px; }
 .target-sub { margin: 4px 0 18px; opacity: .92; font-size: .95rem; }
 .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.compare > div { padding: 10px; border-radius: 12px; background: rgba(255, 255, 255, .16); }
-.compare-label { display: block; font-size: .75rem; opacity: .9; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
-.compare-value { display: block; font-size: 1.25rem; font-weight: 800; }
-.compare-value.neg { color: #ffffff; }
-.compare-value.pos { color: #ffffff; }
+.compare > div { padding: 10px; border-radius: 14px; background: var(--brand-tint); box-shadow: inset 0 0 0 3px #9e2b5b; }
+.compare-label { display: block; font-size: .75rem; color: #c0698f; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+.compare-value { display: block; font-size: 1.25rem; font-weight: 800; color: var(--brand-strong); }
+.compare-value.neg { color: var(--brand-strong); }
+.compare-value.pos { color: var(--brand-strong); }
 
 .macros { padding: 20px; }
 .macros-head h2 { margin: 0; font-family: var(--serif); font-size: 1.4rem; font-weight: 700; }
 .macros-head p { margin: 2px 0 14px; font-size: .88rem; }
 
-.split-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #f8e8ee; }
+.split-bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #eeecee; }
 .split-bar .seg { height: 100%; transition: width .25s ease; }
 .seg.protein { background: var(--protein); }
 .seg.carbs { background: var(--carbs); }
@@ -405,12 +393,12 @@ input[type=number] { -moz-appearance: textfield; }
   width: 38px;
   height: 42px;
   border: 0;
-  background: #fff5f8;
+  background: #f5f4f5;
   font-size: 1.25rem;
   font-weight: 700;
   color: var(--c);
 }
-.stepper button:active { background: #fbe3ec; }
+.stepper button:active { background: #e9e7e9; }
 .stepper input {
   width: 52px;
   border: 0;
@@ -427,7 +415,7 @@ input[type=number] { -moz-appearance: textfield; }
   margin: 14px 0 2px;
   height: 6px;
   border-radius: 999px;
-  background: #f8e8ee;
+  background: #eeecee;
   accent-color: var(--c);
   -webkit-appearance: none;
   appearance: none;
@@ -461,7 +449,9 @@ input[type=number] { -moz-appearance: textfield; }
   color: var(--danger);
   font-weight: 600;
 }
-.total.ok { background: #eaf7f3; color: #1f7a64; }
+.total.ok { background: var(--brand-tint); color: var(--brand-strong); box-shadow: inset 0 0 0 1.5px var(--brand); border-radius: 14px; }
+.total.ok strong { color: var(--brand-strong); }
+.total.ok > span:last-child { color: #c0698f; }
 .total strong { font-size: 1.1rem; }
 
 .foot { margin-top: 36px; text-align: center; color: var(--ink-soft); font-size: .8rem; }

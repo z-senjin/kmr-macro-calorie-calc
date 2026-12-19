@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KM Training · Macro color options</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: #fff8f8; font-family: 'Manrope', system-ui, sans-serif; color: #3d2430; }
+  .intro { max-width: 1200px; margin: 0 auto; padding: 24px 20px 4px; }
+  .intro h1 { margin: 0; font-size: 1.3rem; }
+  .intro p { margin: 4px 0 0; color: #7a5f6a; }
+  .board { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; padding: 20px; }
+  .opt { width: 340px; background: #fff; border-radius: 20px; padding: 18px 18px 14px;
+         box-shadow: 0 1px 2px rgba(90,30,55,.04), 0 14px 36px -16px rgba(90,30,55,.22); }
+  .opt h2 { margin: 0; font-size: 1.05rem; }
+  .opt .sub { margin: 2px 0 12px; color: #7a5f6a; font-size: .85rem; }
+  .swatches { display: flex; gap: 8px; margin-bottom: 14px; }
+  .sw { flex: 1; text-align: center; font-size: .72rem; font-weight: 700; color: #7a5f6a; }
+  .sw i { display: block; height: 34px; border-radius: 10px; margin-bottom: 4px; background: var(--c); }
+  .bar { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: #eeecee; margin-bottom: 6px; }
+  .bar span { height: 100%; }
+  .macro { padding: 12px 0; border-bottom: 1px solid #f6dde6; }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--c); margin-right: 8px; }
+  .name { font-weight: 800; }
+  .meta { display: block; margin-left: 18px; font-size: .78rem; color: #7a5f6a; font-weight: 600; }
+  .stepper { display: flex; align-items: center; border: 1.5px solid #f6dde6; border-radius: 12px; overflow: hidden; }
+  .stepper b { width: 34px; height: 38px; display: grid; place-items: center; background: #f5f4f5; color: var(--c); font-size: 1.15rem; }
+  .stepper span { width: 50px; text-align: right; font-weight: 800; }
+  .stepper em { font-style: normal; padding: 0 8px 0 2px; color: #7a5f6a; font-weight: 600; }
+  .track { position: relative; height: 6px; border-radius: 999px; background: #eeecee; margin: 14px 0 4px; }
+  .track::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: var(--w); border-radius: 999px; background: var(--c); opacity: .35; }
+  .thumb { position: absolute; top: 50%; left: var(--w); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: #fff; border: 3px solid var(--c); box-shadow: 0 2px 6px rgba(0,0,0,.15); }
+  .total { display: flex; justify-content: space-between; margin-top: 12px; padding: 11px 14px; border-radius: 12px; background: #eaf7f3; color: #1f7a64; font-weight: 600; }
+</style>
+</head>
+<body>
+  <div class="intro">
+    <h1>Macro color options</h1>
+    <p>Protein blue · Carbs orange · Fat teal, in three different shades.</p>
+  </div>
+  <div class="board" id="board"></div>
+
+<script>
+  const options = [
+    { name: 'A · Bright & bold', sub: 'Saturated, sporty, high-energy',
+      c: { protein: '#2563eb', carbs: '#f97316', fat: '#0d9488' } },
+    { name: 'B · Fresh & friendly', sub: 'Lighter, cheerful, still readable',
+      c: { protein: '#4f8ef7', carbs: '#ffa94d', fat: '#2ec4b6' } },
+    { name: 'C · Deep & rich', sub: 'Darker, more grown-up and premium',
+      c: { protein: '#1e40af', carbs: '#d9661f', fat: '#0f766e' } }
+  ];
+  const macros = [
+    { key: 'protein', label: 'Protein', g: 150, cal: 600, pct: 31 },
+    { key: 'carbs', label: 'Carbs', g: 185, cal: 740, pct: 38 },
+    { key: 'fat', label: 'Fat', g: 67, cal: 603, pct: 31 }
+  ];
+  const board = document.getElementById('board');
+  for (const o of options) {
+    const el = document.createElement('section');
+    el.className = 'opt';
+    el.innerHTML = `
+      <h2>${o.name}</h2><p class="sub">${o.sub}</p>
+      <div class="swatches">${macros.map(m => `<div class="sw" style="--c:${o.c[m.key]}"><i></i>${m.label}<br>${o.c[m.key]}</div>`).join('')}</div>
+      <div class="bar">${macros.map(m => `<span style="width:${m.pct}%;background:${o.c[m.key]}"></span>`).join('')}</div>
+      ${macros.map(m => `
+        <div class="macro" style="--c:${o.c[m.key]};--w:${Math.round(m.g / (1946 / (m.key === 'fat' ? 9 : 4)) * 100)}%">
+          <div class="top">
+            <div><span class="dot"></span><span class="name">${m.label}</span><span class="meta">${m.cal} cal · ${m.pct}%</span></div>
+            <div class="stepper"><b>−</b><span>${m.g}</span><em>g</em><b>+</b></div>
+          </div>
+          <div class="track"><div class="thumb"></div></div>
+        </div>`).join('')}
+      <div class="total"><span>Total</span><span><strong>1,943</strong> / 1,946 cal</span></div>`;
+    board.appendChild(el);
+  }
+</script>
+</body>
+</html>
