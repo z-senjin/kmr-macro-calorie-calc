@@ -1,10 +1,14 @@
-import { Component, OnInit } from '@angular/core';
-import { AbstractControl, FormBuilder, FormGroup, ValidationErrors, Validators } from '@angular/forms';
+import { Component, OnInit, inject } from '@angular/core';
+import { DecimalPipe } from '@angular/common';
+import {
+  AbstractControl, FormBuilder, FormGroup, ReactiveFormsModule, ValidationErrors, Validators
+} from '@angular/forms';
+import {
+  Goal, MacroKey, Macros, Sex, KCAL,
+  macroCalories, maxGrams, rebalance, recommendedMacros, targetCalories, tdee
+} from './calculator';
 
-type Sex = 'female' | 'male';
-type Goal = 'lose' | 'maintain' | 'gain';
 type Pace = 'light' | 'moderate' | 'aggressive' | 'custom';
-type MacroKey = 'protein' | 'carbs' | 'fat';
 
 interface Option<T> {
   value: T;
@@ -18,13 +22,10 @@ interface MacroInfo {
   calPerGram: number;
 }
 
-/** Calories per gram for each macro. */
-const KCAL: Record<MacroKey, number> = { protein: 4, carbs: 4, fat: 9 };
-
 @Component({
   selector: 'app-form',
-  templateUrl: './form.component.html',
-  styleUrls: ['./form.component.css']
+  imports: [ReactiveFormsModule, DecimalPipe],
+  templateUrl: './form.component.html'
 })
 export class FormComponent implements OnInit {
   calorieForm!: FormGroup;
@@ -81,10 +82,10 @@ export class FormComponent implements OnInit {
   /** Results */
   maintenance = 0;
   target = 0;
-  macros: Record<MacroKey, number> = { protein: 0, carbs: 0, fat: 0 };
+  macros: Macros = { protein: 0, carbs: 0, fat: 0 };
   lastEdited: MacroKey | null = null;
 
-  constructor(private fb: FormBuilder) {}
+  private readonly fb = inject(FormBuilder);
 
   ngOnInit(): void {
     this.calorieForm = this.fb.group({
@@ -133,7 +134,7 @@ export class FormComponent implements OnInit {
       return 0;
     }
     const heightIn = Number(feet) * 12 + (Number(inches) || 0);
-    return FormComponent.tdee(sex, Number(weight), heightIn, Number(age), Number(activity));
+    return tdee(sex, Number(weight), heightIn, Number(age), Number(activity));
   }
 
   /** Deficit/surplus as a fraction of maintenance (0.15 = 15%). */
@@ -163,7 +164,7 @@ export class FormComponent implements OnInit {
 
   get showCustomError(): boolean {
     const c = this.calorieForm.get('customPct')!;
-    return !!this.calorieForm.errors?.customPct && (c.touched || this.submitted);
+    return !!this.calorieForm.errors?.['customPct'] && (c.touched || this.submitted);
   }
 
   selectCustomPace(input: HTMLInputElement): void {
@@ -172,14 +173,6 @@ export class FormComponent implements OnInit {
   }
 
   // ---- Calculation --------------------------------------------------------
-
-  /** Harris–Benedict (imperial) BMR × activity multiplier. */
-  static tdee(sex: Sex, weightLb: number, heightIn: number, age: number, activity: number): number {
-    const bmr = sex === 'male'
-      ? 66 + 6.23 * weightLb + 12.7 * heightIn - 6.8 * age
-      : 655 + 4.35 * weightLb + 4.7 * heightIn - 4.7 * age;
-    return bmr * activity;
-  }
 
   onSubmit(): void {
     this.submitted = true;
@@ -195,11 +188,9 @@ export class FormComponent implements OnInit {
   private calculate(scroll: boolean): void {
     const maintenance = this.liveMaintenance;
     const { goal, pace } = this.v as { goal: Goal; pace: Pace };
-    const sign = goal === 'lose' ? -1 : goal === 'gain' ? 1 : 0;
-    const change = sign * this.fractionFor(pace || 'moderate');
 
     this.maintenance = Math.round(maintenance);
-    this.target = Math.round(maintenance * (1 + change));
+    this.target = targetCalories(maintenance, goal, this.fractionFor(pace || 'moderate'));
     this.applySplit(this.splitId || 'balanced');
 
     if (scroll) {
@@ -230,62 +221,16 @@ export class FormComponent implements OnInit {
     const split = this.splits.find(s => s.id === id) || this.splits[0];
     this.splitId = split.id;
     this.lastEdited = null;
-
-    const protein = Math.min(Math.round(Number(this.v.weight)), Math.floor(this.target / KCAL.protein));
-    const remaining = this.target - protein * KCAL.protein;
-    const carbs = Math.round((remaining * split.carbShare) / KCAL.carbs);
-    this.macros = { protein, carbs, fat: this.fillFat(protein, carbs) };
+    this.macros = recommendedMacros(this.target, Number(this.v.weight), split.carbShare);
   }
 
-  /** Fat grams that make the total land on the calorie target. */
-  private fillFat(protein: number, carbs: number): number {
-    const left = this.target - protein * KCAL.protein - carbs * KCAL.carbs;
-    return Math.max(0, Math.round(left / KCAL.fat));
-  }
-
-  /** Largest value a macro can take with the other macros' rules applied. */
   maxGrams(key: MacroKey): number {
-    const { protein } = this.macros;
-    if (key === 'protein') {
-      return Math.floor(this.target / KCAL.protein);
-    }
-    return Math.floor((this.target - protein * KCAL.protein) / KCAL[key]);
+    return maxGrams(this.target, this.macros, key);
   }
 
-  /**
-   * Change one macro and rebalance the others so total calories always
-   * match the target:
-   *  - protein → carbs and fat keep their current ratio
-   *  - carbs   → fat absorbs the difference
-   *  - fat     → carbs absorb the difference
-   */
+  /** Change one macro; the others rebalance to keep the calorie target. */
   setMacro(key: MacroKey, raw: string | number): void {
-    let grams = Math.round(Number(raw));
-    if (!isFinite(grams)) {
-      grams = this.macros[key];
-    }
-    grams = Math.min(Math.max(0, grams), this.maxGrams(key));
-
-    let { protein, carbs, fat } = this.macros;
-
-    if (key === 'protein') {
-      const oldCarbCal = carbs * KCAL.carbs;
-      const oldRest = oldCarbCal + fat * KCAL.fat;
-      const carbShare = oldRest > 0 ? oldCarbCal / oldRest : 0.5;
-      protein = grams;
-      const rest = this.target - protein * KCAL.protein;
-      carbs = Math.round((rest * carbShare) / KCAL.carbs);
-      fat = this.fillFat(protein, carbs);
-    } else if (key === 'carbs') {
-      carbs = grams;
-      fat = this.fillFat(protein, carbs);
-    } else {
-      fat = grams;
-      const left = this.target - protein * KCAL.protein - fat * KCAL.fat;
-      carbs = Math.max(0, Math.round(left / KCAL.carbs));
-    }
-
-    this.macros = { protein, carbs, fat };
+    this.macros = rebalance(this.target, this.macros, key, Number(raw));
     this.splitId = null;
     this.lastEdited = key;
   }
@@ -314,15 +259,11 @@ export class FormComponent implements OnInit {
   }
 
   get macroTotal(): number {
-    return this.macroCalories('protein') + this.macroCalories('carbs') + this.macroCalories('fat');
+    return macroCalories(this.macros);
   }
 
   get atMax(): MacroKey | null {
     const k = this.lastEdited;
     return k && k !== 'protein' && this.macros[k] >= this.maxGrams(k) ? k : null;
-  }
-
-  trackByValue(_: number, item: { value: unknown }): unknown {
-    return item.value;
   }
 }

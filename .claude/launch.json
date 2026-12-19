@@ -10,9 +10,6 @@
         "--port",
         "4300"
       ],
-      "env": {
-        "NODE_OPTIONS": "--openssl-legacy-provider"
-      },
       "port": 4300
     },
     {

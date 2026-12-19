@@ -16,10 +16,12 @@
       <h2 class="section-title"><span class="step">1</span>About you</h2>
 
       <div class="segmented" role="radiogroup" aria-label="Sex">
-        <button type="button" *ngFor="let s of sexes; trackBy: trackByValue"
-                role="radio" [attr.aria-checked]="isSelected('sex', s.value)"
-                [class.active]="isSelected('sex', s.value)"
-                (click)="select('sex', s.value)">{{ s.label }}</button>
+        @for (s of sexes; track s.value) {
+          <button type="button"
+            role="radio" [attr.aria-checked]="isSelected('sex', s.value)"
+            [class.active]="isSelected('sex', s.value)"
+          (click)="select('sex', s.value)">{{ s.label }}</button>
+        }
       </div>
 
       <div class="grid">
@@ -29,7 +31,9 @@
             <input type="number" inputmode="decimal" formControlName="weight" placeholder="150" min="0">
             <span class="unit">lbs</span>
           </span>
-          <span class="field-error" *ngIf="showError('weight')">Enter your weight</span>
+          @if (showError('weight')) {
+            <span class="field-error">Enter your weight</span>
+          }
         </label>
 
         <label class="field" [class.invalid]="showError('age')">
@@ -38,7 +42,9 @@
             <input type="number" inputmode="numeric" pattern="[0-9]*" formControlName="age" placeholder="30" min="0">
             <span class="unit">yrs</span>
           </span>
-          <span class="field-error" *ngIf="showError('age')">Enter your age</span>
+          @if (showError('age')) {
+            <span class="field-error">Enter your age</span>
+          }
         </label>
 
         <label class="field" [class.invalid]="showError('feet')">
@@ -47,7 +53,9 @@
             <input type="number" inputmode="numeric" pattern="[0-9]*" formControlName="feet" placeholder="5" min="0">
             <span class="unit">ft</span>
           </span>
-          <span class="field-error" *ngIf="showError('feet')">Enter feet</span>
+          @if (showError('feet')) {
+            <span class="field-error">Enter feet</span>
+          }
         </label>
 
         <label class="field" [class.invalid]="showError('inches')">
@@ -56,7 +64,9 @@
             <input type="number" inputmode="numeric" pattern="[0-9]*" formControlName="inches" placeholder="6" min="0">
             <span class="unit">in</span>
           </span>
-          <span class="field-error" *ngIf="showError('inches')">0–11 inches</span>
+          @if (showError('inches')) {
+            <span class="field-error">0–11 inches</span>
+          }
         </label>
       </div>
     </section>
@@ -65,159 +75,191 @@
     <section class="section">
       <h2 class="section-title"><span class="step">2</span>How active are you?</h2>
       <div class="choice-group stack" role="radiogroup" aria-label="Activity level"
-           [class.invalid]="showError('activity')">
-        <button type="button" class="choice" *ngFor="let a of activities; trackBy: trackByValue"
-                role="radio" [attr.aria-checked]="isSelected('activity', a.value)"
-                [class.active]="isSelected('activity', a.value)"
-                (click)="select('activity', a.value)">
-          <span class="choice-label">{{ a.label }}</span>
-          <span class="choice-detail">{{ a.detail }}</span>
-          <span class="check" aria-hidden="true"></span>
-        </button>
+        [class.invalid]="showError('activity')">
+        @for (a of activities; track a.value) {
+          <button type="button" class="choice"
+            role="radio" [attr.aria-checked]="isSelected('activity', a.value)"
+            [class.active]="isSelected('activity', a.value)"
+            (click)="select('activity', a.value)">
+            <span class="choice-label">{{ a.label }}</span>
+            <span class="choice-detail">{{ a.detail }}</span>
+            <span class="check" aria-hidden="true"></span>
+          </button>
+        }
       </div>
-      <p class="field-error" *ngIf="showError('activity')">Pick your activity level</p>
+      @if (showError('activity')) {
+        <p class="field-error">Pick your activity level</p>
+      }
     </section>
 
     <!-- 3. Goal -->
     <section class="section">
       <h2 class="section-title"><span class="step">3</span>What's your goal?</h2>
       <div class="choice-group row" role="radiogroup" aria-label="Goal"
-           [class.invalid]="showError('goal')">
-        <button type="button" class="choice goal" *ngFor="let g of goals; trackBy: trackByValue"
-                role="radio" [attr.aria-checked]="isSelected('goal', g.value)"
-                [class.active]="isSelected('goal', g.value)"
-                (click)="select('goal', g.value)">
-          <span class="goal-icon" [ngSwitch]="g.value" aria-hidden="true">
-            <ng-container *ngSwitchCase="'lose'">↓</ng-container>
-            <ng-container *ngSwitchCase="'maintain'">=</ng-container>
-            <ng-container *ngSwitchCase="'gain'">↑</ng-container>
-          </span>
-          <span class="choice-label">{{ g.label }}</span>
-        </button>
+        [class.invalid]="showError('goal')">
+        @for (g of goals; track g.value) {
+          <button type="button" class="choice goal"
+            role="radio" [attr.aria-checked]="isSelected('goal', g.value)"
+            [class.active]="isSelected('goal', g.value)"
+            (click)="select('goal', g.value)">
+            <span class="goal-icon" aria-hidden="true">
+              @switch (g.value) {
+                @case ('lose') {
+                  ↓
+                }
+                @case ('maintain') {
+                  =
+                }
+                @case ('gain') {
+                  ↑
+                }
+              }
+            </span>
+            <span class="choice-label">{{ g.label }}</span>
+          </button>
+        }
       </div>
-      <p class="field-error" *ngIf="showError('goal')">Pick a goal</p>
+      @if (showError('goal')) {
+        <p class="field-error">Pick a goal</p>
+      }
 
-      <div class="pace" *ngIf="v.goal === 'lose' || v.goal === 'gain'">
-        <p class="pace-title">
-          How fast? <span class="muted">{{ v.goal === 'lose' ? 'Fewer' : 'Extra' }} calories per day</span>
-        </p>
-        <div class="choice-group row" role="radiogroup" aria-label="Pace">
-          <button type="button" class="choice pace-option" *ngFor="let p of paces; trackBy: trackByValue"
-                  role="radio" [attr.aria-checked]="isSelected('pace', p.value)"
-                  [class.active]="isSelected('pace', p.value)"
-                  (click)="select('pace', p.value)">
-            <span class="choice-label">{{ p.label }}</span>
-            <span class="choice-detail" *ngIf="liveMaintenance">
-              {{ v.goal === 'lose' ? '−' : '+' }}{{ paceCalories(p.value) }} cal
-            </span>
-            <span class="pace-pct">{{ v.goal === 'lose' ? '−' : '+' }}{{ p.detail }}</span>
-          </button>
-        </div>
-
-        <div class="custom-pace" [class.active]="isSelected('pace', 'custom')"
-             [class.invalid]="showCustomError">
-          <button type="button" class="custom-toggle" role="radio"
-                  [attr.aria-checked]="isSelected('pace', 'custom')"
-                  (click)="selectCustomPace(pctBox)">
-            <span class="radio-dot" aria-hidden="true"></span>
-            <span>
-              <span class="choice-label">Custom</span>
-              <span class="choice-detail">Set your own percentage</span>
-            </span>
-          </button>
-          <div class="custom-input" (click)="select('pace', 'custom')">
-            <span class="input-wrap">
-              <span class="sign">{{ v.goal === 'lose' ? '−' : '+' }}</span>
-              <input #pctBox type="number" inputmode="decimal" formControlName="customPct"
-                     aria-label="Custom percentage"
-                     (focus)="select('pace', 'custom')">
-              <span class="unit">%</span>
-            </span>
-            <span class="custom-cal" *ngIf="liveMaintenance && isSelected('pace', 'custom') && !calorieForm.errors?.customPct">
-              {{ v.goal === 'lose' ? '−' : '+' }}{{ paceCalories('custom') }} cal
-            </span>
+      @if (v.goal === 'lose' || v.goal === 'gain') {
+        <div class="pace">
+          <p class="pace-title">
+            How fast? <span class="muted">{{ v.goal === 'lose' ? 'Fewer' : 'Extra' }} calories per day</span>
+          </p>
+          <div class="choice-group row" role="radiogroup" aria-label="Pace">
+            @for (p of paces; track p.value) {
+              <button type="button" class="choice pace-option"
+                role="radio" [attr.aria-checked]="isSelected('pace', p.value)"
+                [class.active]="isSelected('pace', p.value)"
+                (click)="select('pace', p.value)">
+                <span class="choice-label">{{ p.label }}</span>
+                @if (liveMaintenance) {
+                  <span class="choice-detail">
+                    {{ v.goal === 'lose' ? '−' : '+' }}{{ paceCalories(p.value) }} cal
+                  </span>
+                }
+                <span class="pace-pct">{{ v.goal === 'lose' ? '−' : '+' }}{{ p.detail }}</span>
+              </button>
+            }
           </div>
+          <div class="custom-pace" [class.active]="isSelected('pace', 'custom')"
+            [class.invalid]="showCustomError">
+            <button type="button" class="custom-toggle" role="radio"
+              [attr.aria-checked]="isSelected('pace', 'custom')"
+              (click)="selectCustomPace(pctBox)">
+              <span class="radio-dot" aria-hidden="true"></span>
+              <span>
+                <span class="choice-label">Custom</span>
+                <span class="choice-detail">Set your own percentage</span>
+              </span>
+            </button>
+            <div class="custom-input" (click)="select('pace', 'custom')">
+              <span class="input-wrap">
+                <span class="sign">{{ v.goal === 'lose' ? '−' : '+' }}</span>
+                <input #pctBox type="number" inputmode="decimal" formControlName="customPct"
+                  aria-label="Custom percentage"
+                  (focus)="select('pace', 'custom')">
+                <span class="unit">%</span>
+              </span>
+              @if (liveMaintenance && isSelected('pace', 'custom') && !calorieForm.errors?.['customPct']) {
+                <span class="custom-cal">
+                  {{ v.goal === 'lose' ? '−' : '+' }}{{ paceCalories('custom') }} cal
+                </span>
+              }
+            </div>
+          </div>
+          @if (showCustomError) {
+            <p class="field-error">Enter a percentage from {{ customMin }} to {{ customMax }}</p>
+          }
+          @if (v.goal === 'lose') {
+            <p class="hint">Most people do best starting with Light or Moderate.</p>
+          }
         </div>
-        <p class="field-error" *ngIf="showCustomError">Enter a percentage from {{ customMin }} to {{ customMax }}</p>
-
-        <p class="hint" *ngIf="v.goal === 'lose'">Most people do best starting with Light or Moderate.</p>
-      </div>
+      }
     </section>
 
     <button type="submit" class="btn-primary">{{ submitted && target ? 'Recalculate' : 'Calculate' }}</button>
   </form>
 
   <!-- Results -->
-  <section id="results" class="card results" *ngIf="target">
-    <div class="target">
-      <p class="eyebrow">Your daily target</p>
-      <p class="target-number">{{ target | number }}<span> cal</span></p>
-      <p class="target-sub">{{ goalLabel }}</p>
-
-      <div class="compare">
-        <div>
-          <span class="compare-label">Maintenance</span>
-          <span class="compare-value">{{ maintenance | number }}</span>
-        </div>
-        <div>
-          <span class="compare-label">{{ calorieChange < 0 ? 'Deficit' : calorieChange > 0 ? 'Surplus' : 'Change' }}</span>
-          <span class="compare-value" [class.neg]="calorieChange < 0" [class.pos]="calorieChange > 0">
-            {{ calorieChange > 0 ? '+' : calorieChange < 0 ? '−' : '' }}{{ (calorieChange < 0 ? -calorieChange : calorieChange) | number }}
-          </span>
-        </div>
-      </div>
-    </div>
-
-    <div class="macros">
-      <div class="macros-head">
-        <h2>Your macros</h2>
-        <p class="muted">Adjust any macro — the others rebalance so you stay at {{ target | number }} cal.</p>
-      </div>
-
-      <div class="split-bar" aria-hidden="true">
-        <span *ngFor="let m of macroInfo" [class]="'seg ' + m.key" [style.width.%]="macroPercent(m.key)"></span>
-      </div>
-
-      <div class="presets" role="radiogroup" aria-label="Macro split">
-        <button type="button" *ngFor="let s of splits" class="chip"
-                role="radio" [attr.aria-checked]="splitId === s.id"
-                [class.active]="splitId === s.id" (click)="applySplit(s.id)">{{ s.label }}</button>
-      </div>
-      <p class="custom-note" *ngIf="!splitId">Custom split · tap a preset to reset</p>
-
-      <div class="macro" *ngFor="let m of macroInfo" [ngClass]="m.key">
-        <div class="macro-top">
+  @if (target) {
+    <section id="results" class="card results">
+      <div class="target">
+        <p class="eyebrow">Your daily target</p>
+        <p class="target-number">{{ target | number }}<span> cal</span></p>
+        <p class="target-sub">{{ goalLabel }}</p>
+        <div class="compare">
           <div>
-            <span class="dot"></span>
-            <span class="macro-name">{{ m.label }}</span>
-            <span class="macro-meta">{{ macroCalories(m.key) | number }} cal · {{ macroPercent(m.key) }}%</span>
+            <span class="compare-label">Maintenance</span>
+            <span class="compare-value">{{ maintenance | number }}</span>
           </div>
-          <div class="stepper">
-            <button type="button" (click)="nudge(m.key, -5)" [attr.aria-label]="'Less ' + m.label">−</button>
-            <input #box type="number" inputmode="numeric" pattern="[0-9]*" min="0"
-                   [attr.aria-label]="m.label + ' grams'"
-                   [value]="macros[m.key]"
-                   (change)="commitInput(m.key, box)"
-                   (keydown.enter)="box.blur()">
-            <span class="g">g</span>
-            <button type="button" (click)="nudge(m.key, 5)" [attr.aria-label]="'More ' + m.label">+</button>
+          <div>
+            <span class="compare-label">{{ calorieChange < 0 ? 'Deficit' : calorieChange > 0 ? 'Surplus' : 'Change' }}</span>
+            <span class="compare-value" [class.neg]="calorieChange < 0" [class.pos]="calorieChange > 0">
+              {{ calorieChange > 0 ? '+' : calorieChange < 0 ? '−' : '' }}{{ (calorieChange < 0 ? -calorieChange : calorieChange) | number }}
+            </span>
           </div>
         </div>
-        <input type="range" class="slider" min="0" [max]="sliderMax(m)"
-               [value]="macros[m.key]" [attr.aria-label]="m.label + ' grams slider'"
-               (input)="setMacro(m.key, $any($event.target).value)">
-        <p class="max-note" *ngIf="atMax === m.key">
-          That's the most room left — lower protein to free up more.
-        </p>
       </div>
-
-      <div class="total" [class.ok]="(macroTotal - target) <= 5 && (target - macroTotal) <= 5">
-        <span>Total</span>
-        <span><strong>{{ macroTotal | number }}</strong> / {{ target | number }} cal</span>
+      <div class="macros">
+        <div class="macros-head">
+          <h2>Your macros</h2>
+          <p class="muted">Adjust any macro — the others rebalance so you stay at {{ target | number }} cal.</p>
+        </div>
+        <div class="split-bar" aria-hidden="true">
+          @for (m of macroInfo; track m.key) {
+            <span [class]="'seg ' + m.key" [style.width.%]="macroPercent(m.key)"></span>
+          }
+        </div>
+        <div class="presets" role="radiogroup" aria-label="Macro split">
+          @for (s of splits; track s.id) {
+            <button type="button" class="chip"
+              role="radio" [attr.aria-checked]="splitId === s.id"
+            [class.active]="splitId === s.id" (click)="applySplit(s.id)">{{ s.label }}</button>
+          }
+        </div>
+        @if (!splitId) {
+          <p class="custom-note">Custom split · tap a preset to reset</p>
+        }
+        @for (m of macroInfo; track m.key) {
+          <div class="macro" [class]="'macro ' + m.key">
+            <div class="macro-top">
+              <div>
+                <span class="dot"></span>
+                <span class="macro-name">{{ m.label }}</span>
+                <span class="macro-meta">{{ macroCalories(m.key) | number }} cal · {{ macroPercent(m.key) }}%</span>
+              </div>
+              <div class="stepper">
+                <button type="button" (click)="nudge(m.key, -5)" [attr.aria-label]="'Less ' + m.label">−</button>
+                <input #box type="number" inputmode="numeric" pattern="[0-9]*" min="0"
+                  [attr.aria-label]="m.label + ' grams'"
+                  [value]="macros[m.key]"
+                  (change)="commitInput(m.key, box)"
+                  (keydown.enter)="box.blur()">
+                <span class="g">g</span>
+                <button type="button" (click)="nudge(m.key, 5)" [attr.aria-label]="'More ' + m.label">+</button>
+              </div>
+            </div>
+            <input type="range" class="slider" min="0" [max]="sliderMax(m)"
+              [value]="macros[m.key]" [attr.aria-label]="m.label + ' grams slider'"
+              (input)="setMacro(m.key, $any($event.target).value)">
+            @if (atMax === m.key) {
+              <p class="max-note">
+                That's the most room left — lower protein to free up more.
+              </p>
+            }
+          </div>
+        }
+        <div class="total" [class.ok]="(macroTotal - target) <= 5 && (target - macroTotal) <= 5">
+          <span>Total</span>
+          <span><strong>{{ macroTotal | number }}</strong> / {{ target | number }} cal</span>
+        </div>
+        <p class="hint center">Protein starts at 1 g per pound of body weight. Totals can differ by a few calories from rounding to whole grams.</p>
       </div>
-      <p class="hint center">Protein starts at 1 g per pound of body weight. Totals can differ by a few calories from rounding to whole grams.</p>
-    </div>
-  </section>
+    </section>
+  }
 
   <footer class="foot">
     <div class="foot-brand"><span class="emblem" aria-hidden="true"><span>KM</span></span>KM Training</div>
